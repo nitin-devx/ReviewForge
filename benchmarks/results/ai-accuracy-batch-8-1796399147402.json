@@ -1,0 +1,111 @@
+{
+  "batch": 8,
+  "variant": 4,
+  "timestamp": "2026-12-04T15:45:47.401Z",
+  "seededDefects": 5,
+  "groundTruth": [
+    {
+      "id": "B06-V4",
+      "filename": "src/case-8-b.js",
+      "category": "Logic",
+      "issue": "Division by zero",
+      "startLine": 1,
+      "endLine": 5
+    },
+    {
+      "id": "B07-V4",
+      "filename": "src/case-8-b.js",
+      "category": "Boundary",
+      "issue": "Off-by-one loop error",
+      "startLine": 7,
+      "endLine": 14
+    },
+    {
+      "id": "B08-V4",
+      "filename": "src/case-8-b.js",
+      "category": "Data",
+      "issue": "Lexicographic instead of numeric sorting",
+      "startLine": 16,
+      "endLine": 19
+    },
+    {
+      "id": "B09-V4",
+      "filename": "src/case-8-b.js",
+      "category": "Async",
+      "issue": "Async operations are not awaited",
+      "startLine": 21,
+      "endLine": 26
+    },
+    {
+      "id": "B10-V4",
+      "filename": "src/case-8-b.js",
+      "category": "Resource",
+      "issue": "File handle is not closed",
+      "startLine": 28,
+      "endLine": 32
+    }
+  ],
+  "cleanControl": "src/case-8-a.js",
+  "totalChunks": 2,
+  "successfulChunks": 2,
+  "failedChunks": 0,
+  "status": "success",
+  "reviews": [
+    {
+      "filename": "src/case-8-a.js",
+      "findings": [
+        {
+          "line": 19,
+          "severity": "warning",
+          "issue": "Mutates input array",
+          "explanation": "Array.prototype.sort mutates the original array in place, which can cause unintended side effects.",
+          "suggestion": "Return [...numbers].sort((a, b) => a - b) to avoid mutating the input."
+        }
+      ],
+      "durationMs": 1466.32,
+      "error": false
+    },
+    {
+      "filename": "src/case-8-b.js",
+      "findings": [
+        {
+          "line": 4,
+          "severity": "warning",
+          "issue": "Division by zero",
+          "explanation": "An empty array will cause division by zero, returning NaN instead of zero.",
+          "suggestion": "Return zero early if numbers.length is zero."
+        },
+        {
+          "line": 10,
+          "severity": "warning",
+          "issue": "Off-by-one error",
+          "explanation": "The loop condition i <= numbers.length causes an out-of-bounds access resulting in NaN.",
+          "suggestion": "Change the condition to i < numbers.length."
+        },
+        {
+          "line": 18,
+          "severity": "warning",
+          "issue": "Incorrect sort comparison",
+          "explanation": "Default Array.prototype.sort sorts elements as strings, breaking numeric ordering.",
+          "suggestion": "Pass a comparison function: numbers.sort((a, b) => a - b)."
+        },
+        {
+          "line": 23,
+          "severity": "warning",
+          "issue": "Async callback in forEach",
+          "explanation": "forEach does not await async callbacks, causing saveAll4 to resolve prematurely.",
+          "suggestion": "Use a for...of loop with await instead of forEach."
+        },
+        {
+          "line": 30,
+          "severity": "warning",
+          "issue": "Resource leak",
+          "explanation": "The file handle opened via fs.open is never closed, leading to a resource leak.",
+          "suggestion": "Use a try...finally block to ensure handle.close() is always called."
+        }
+      ],
+      "durationMs": 14073.86,
+      "error": false
+    }
+  ]
+}

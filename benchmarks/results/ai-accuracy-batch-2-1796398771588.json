@@ -1,0 +1,111 @@
+{
+  "batch": 2,
+  "variant": 1,
+  "timestamp": "2026-12-04T15:39:31.586Z",
+  "seededDefects": 5,
+  "groundTruth": [
+    {
+      "id": "B06-V1",
+      "filename": "src/case-2-b.js",
+      "category": "Logic",
+      "issue": "Division by zero",
+      "startLine": 1,
+      "endLine": 5
+    },
+    {
+      "id": "B07-V1",
+      "filename": "src/case-2-b.js",
+      "category": "Boundary",
+      "issue": "Off-by-one loop error",
+      "startLine": 7,
+      "endLine": 14
+    },
+    {
+      "id": "B08-V1",
+      "filename": "src/case-2-b.js",
+      "category": "Data",
+      "issue": "Lexicographic instead of numeric sorting",
+      "startLine": 16,
+      "endLine": 19
+    },
+    {
+      "id": "B09-V1",
+      "filename": "src/case-2-b.js",
+      "category": "Async",
+      "issue": "Async operations are not awaited",
+      "startLine": 21,
+      "endLine": 26
+    },
+    {
+      "id": "B10-V1",
+      "filename": "src/case-2-b.js",
+      "category": "Resource",
+      "issue": "File handle is not closed",
+      "startLine": 28,
+      "endLine": 32
+    }
+  ],
+  "cleanControl": "src/case-2-a.js",
+  "totalChunks": 2,
+  "successfulChunks": 2,
+  "failedChunks": 0,
+  "status": "success",
+  "reviews": [
+    {
+      "filename": "src/case-2-a.js",
+      "findings": [
+        {
+          "line": 19,
+          "severity": "warning",
+          "issue": "Mutates input array",
+          "explanation": "Array.prototype.sort mutates the original array in place, causing unexpected side effects for callers.",
+          "suggestion": "Return a new sorted array using spread syntax: return [...numbers].sort((a, b) => a - b);"
+        }
+      ],
+      "durationMs": 3341.75,
+      "error": false
+    },
+    {
+      "filename": "src/case-2-b.js",
+      "findings": [
+        {
+          "line": 4,
+          "severity": "warning",
+          "issue": "Division by zero",
+          "explanation": "Passing an empty array results in 0 / 0 which evaluates to NaN.",
+          "suggestion": "Return 0 if numbers.length is zero before dividing."
+        },
+        {
+          "line": 10,
+          "severity": "warning",
+          "issue": "Index out of bounds",
+          "explanation": "The loop condition i <= numbers.length accesses an undefined index at the end, returning NaN.",
+          "suggestion": "Change the condition to i < numbers.length."
+        },
+        {
+          "line": 18,
+          "severity": "warning",
+          "issue": "Incorrect sort order",
+          "explanation": "Array.prototype.sort() sorts elements as strings by default, leading to incorrect numeric sorting.",
+          "suggestion": "Pass a comparator function: numbers.sort((a, b) => a - b)."
+        },
+        {
+          "line": 23,
+          "severity": "warning",
+          "issue": "Async forEach",
+          "explanation": "Array.prototype.forEach does not wait for async callbacks to finish executing.",
+          "suggestion": "Use a for...of loop or Promise.all with map instead."
+        },
+        {
+          "line": 30,
+          "severity": "warning",
+          "issue": "Resource leak",
+          "explanation": "The file handle opened with fs.open is never closed, which can lead to file descriptor leaks.",
+          "suggestion": "Use try...finally to ensure handle.close() is always called."
+        }
+      ],
+      "durationMs": 9802.44,
+      "error": false
+    }
+  ]
+}

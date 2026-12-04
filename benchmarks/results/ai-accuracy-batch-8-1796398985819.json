@@ -1,0 +1,75 @@
+{
+  "batch": 8,
+  "variant": 4,
+  "timestamp": "2026-12-04T15:43:05.818Z",
+  "seededDefects": 5,
+  "groundTruth": [
+    {
+      "id": "B06-V4",
+      "filename": "src/case-8-b.js",
+      "category": "Logic",
+      "issue": "Division by zero",
+      "startLine": 1,
+      "endLine": 5
+    },
+    {
+      "id": "B07-V4",
+      "filename": "src/case-8-b.js",
+      "category": "Boundary",
+      "issue": "Off-by-one loop error",
+      "startLine": 7,
+      "endLine": 14
+    },
+    {
+      "id": "B08-V4",
+      "filename": "src/case-8-b.js",
+      "category": "Data",
+      "issue": "Lexicographic instead of numeric sorting",
+      "startLine": 16,
+      "endLine": 19
+    },
+    {
+      "id": "B09-V4",
+      "filename": "src/case-8-b.js",
+      "category": "Async",
+      "issue": "Async operations are not awaited",
+      "startLine": 21,
+      "endLine": 26
+    },
+    {
+      "id": "B10-V4",
+      "filename": "src/case-8-b.js",
+      "category": "Resource",
+      "issue": "File handle is not closed",
+      "startLine": 28,
+      "endLine": 32
+    }
+  ],
+  "cleanControl": "src/case-8-a.js",
+  "totalChunks": 2,
+  "successfulChunks": 1,
+  "failedChunks": 1,
+  "status": "partial",
+  "reviews": [
+    {
+      "filename": "src/case-8-a.js",
+      "findings": [
+        {
+          "line": 19,
+          "severity": "warning",
+          "issue": "Mutating input array",
+          "explanation": "Array.prototype.sort mutates the original array in place, causing unintended side effects for callers.",
+          "suggestion": "Return a new sorted array by spreading first: [...numbers].sort((a, b) => a - b)."
+        }
+      ],
+      "durationMs": 1239.33,
+      "error": false
+    },
+    {
+      "filename": "src/case-8-b.js",
+      "findings": [],
+      "durationMs": 4424.82,
+      "error": true
+    }
+  ]
+}

@@ -42,7 +42,7 @@ export function buildReviewComments(fileReviews) {
 
   for (const fileReview of fileReviews) {
     for (const finding of fileReview.findings) {
-      if (typeof finding.line !== 'number' || finding.line < 1) {
+      if (!Number.isSafeInteger(finding.line) || finding.line < 1) {
         core.warning(`Skipping finding with invalid line number in ${fileReview.filename}`);
         continue;
       }

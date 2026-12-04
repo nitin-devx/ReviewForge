@@ -1,0 +1,67 @@
+{
+  "batch": 9,
+  "variant": 5,
+  "timestamp": "2026-12-04T15:43:10.403Z",
+  "seededDefects": 5,
+  "groundTruth": [
+    {
+      "id": "B01-V5",
+      "filename": "src/case-9-a.js",
+      "category": "Security",
+      "issue": "SQL injection",
+      "startLine": 1,
+      "endLine": 4
+    },
+    {
+      "id": "B02-V5",
+      "filename": "src/case-9-a.js",
+      "category": "Security",
+      "issue": "Unsafe evaluation of untrusted input",
+      "startLine": 6,
+      "endLine": 9
+    },
+    {
+      "id": "B03-V5",
+      "filename": "src/case-9-a.js",
+      "category": "Runtime",
+      "issue": "Undefined object access",
+      "startLine": 11,
+      "endLine": 14
+    },
+    {
+      "id": "B04-V5",
+      "filename": "src/case-9-a.js",
+      "category": "Runtime",
+      "issue": "Unhandled malformed JSON",
+      "startLine": 16,
+      "endLine": 19
+    },
+    {
+      "id": "B05-V5",
+      "filename": "src/case-9-a.js",
+      "category": "Logic",
+      "issue": "Incorrect deletion when ID is missing",
+      "startLine": 21,
+      "endLine": 25
+    }
+  ],
+  "cleanControl": "src/case-9-b.js",
+  "totalChunks": 2,
+  "successfulChunks": 0,
+  "failedChunks": 2,
+  "status": "partial",
+  "reviews": [
+    {
+      "filename": "src/case-9-a.js",
+      "findings": [],
+      "durationMs": 4297.18,
+      "error": true
+    },
+    {
+      "filename": "src/case-9-b.js",
+      "findings": [],
+      "durationMs": 3776.61,
+      "error": true
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "timestamp": "2026-12-04T16:24:50.159Z",
+  "environment": "Mock GitHub API",
+  "workloads": [
+    {
+      "findings": 5,
+      "mappedComments": 5,
+      "mappingMs": 2.0387,
+      "individualRequests": 5,
+      "batchedRequests": 1,
+      "requestsSaved": 4,
+      "requestReductionPercent": 80,
+      "mappingAccuracyPercent": 100,
+      "payloadCompletenessPercent": 100,
+      "status": "success"
+    },
+    {
+      "findings": 10,
+      "mappedComments": 10,
+      "mappingMs": 0.0824,
+      "individualRequests": 10,
+      "batchedRequests": 1,
+      "requestsSaved": 9,
+      "requestReductionPercent": 90,
+      "mappingAccuracyPercent": 100,
+      "payloadCompletenessPercent": 100,
+      "status": "success"
+    },
+    {
+      "findings": 20,
+      "mappedComments": 20,
+      "mappingMs": 0.1515,
+      "individualRequests": 20,
+      "batchedRequests": 1,
+      "requestsSaved": 19,
+      "requestReductionPercent": 95,
+      "mappingAccuracyPercent": 100,
+      "payloadCompletenessPercent": 100,
+      "status": "success"
+    },
+    {
+      "findings": 50,
+      "mappedComments": 50,
+      "mappingMs": 0.1491,
+      "individualRequests": 50,
+      "batchedRequests": 1,
+      "requestsSaved": 49,
+      "requestReductionPercent": 98,
+      "mappingAccuracyPercent": 100,
+      "payloadCompletenessPercent": 100,
+      "status": "success"
+    },
+    {
+      "findings": 100,
+      "mappedComments": 100,
+      "mappingMs": 0.1081,
+      "individualRequests": 100,
+      "batchedRequests": 1,
+      "requestsSaved": 99,
+      "requestReductionPercent": 99,
+      "mappingAccuracyPercent": 100,
+      "payloadCompletenessPercent": 100,
+      "status": "success"
+    }
+  ],
+  "fallback": {
+    "reviewAttempts": 1,
+    "fallbackRequests": 1,
+    "inlineCommentsPublished": 0,
+    "summaryPublished": true,
+    "status": "success"
+  },
+  "invalidLines": {
+    "tested": 8,
+    "rejected": 8,
+    "status": "success"
+  }
+}

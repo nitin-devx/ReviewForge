@@ -1,0 +1,96 @@
+{
+  "batch": 9,
+  "variant": 5,
+  "timestamp": "2026-12-04T15:47:43.487Z",
+  "seededDefects": 5,
+  "groundTruth": [
+    {
+      "id": "B01-V5",
+      "filename": "src/case-9-a.js",
+      "category": "Security",
+      "issue": "SQL injection",
+      "startLine": 1,
+      "endLine": 4
+    },
+    {
+      "id": "B02-V5",
+      "filename": "src/case-9-a.js",
+      "category": "Security",
+      "issue": "Unsafe evaluation of untrusted input",
+      "startLine": 6,
+      "endLine": 9
+    },
+    {
+      "id": "B03-V5",
+      "filename": "src/case-9-a.js",
+      "category": "Runtime",
+      "issue": "Undefined object access",
+      "startLine": 11,
+      "endLine": 14
+    },
+    {
+      "id": "B04-V5",
+      "filename": "src/case-9-a.js",
+      "category": "Runtime",
+      "issue": "Unhandled malformed JSON",
+      "startLine": 16,
+      "endLine": 19
+    },
+    {
+      "id": "B05-V5",
+      "filename": "src/case-9-a.js",
+      "category": "Logic",
+      "issue": "Incorrect deletion when ID is missing",
+      "startLine": 21,
+      "endLine": 25
+    }
+  ],
+  "cleanControl": "src/case-9-b.js",
+  "totalChunks": 2,
+  "successfulChunks": 2,
+  "failedChunks": 0,
+  "status": "success",
+  "reviews": [
+    {
+      "filename": "src/case-9-a.js",
+      "findings": [
+        {
+          "line": 3,
+          "severity": "critical",
+          "issue": "SQL Injection",
+          "explanation": "Concatenating user input directly into SQL queries allows attackers to execute arbitrary database commands.",
+          "suggestion": "Use parameterized queries like `db.query('SELECT * FROM users WHERE email = $1', [email])`."
+        },
+        {
+          "line": 8,
+          "severity": "critical",
+          "issue": "Remote Code Execution",
+          "explanation": "Using eval to parse untrusted text allows execution of arbitrary JavaScript code.",
+          "suggestion": "Replace `eval` with safe parsing using `JSON.parse(text)`."
+        },
+        {
+          "line": 13,
+          "severity": "warning",
+          "issue": "Potential TypeError",
+          "explanation": "Accessing `.name` on the result of `Array.find` will crash if the user is not found.",
+          "suggestion": "Use optional chaining like `users.find(user => user.id === id)?.name ?? null`."
+        },
+        {
+          "line": 24,
+          "severity": "warning",
+          "issue": "Incorrect Deletion Logic",
+          "explanation": "If the user is not found, `findIndex` returns -1, causing splice to remove the last element.",
+          "suggestion": "Add a check `if (index !== -1) { users.splice(index, 1); }`."
+        }
+      ],
+      "durationMs": 3581.93,
+      "error": false
+    },
+    {
+      "filename": "src/case-9-b.js",
+      "findings": [],
+      "durationMs": 4654.58,
+      "error": false
+    }
+  ]
+}

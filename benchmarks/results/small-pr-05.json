@@ -1,0 +1,30 @@
+ {
+    "status": "success",
+    "repository": "nitin-devx/ReviewForge-Benchmark",
+    "prNumber": 1,
+    "commitSha": "6e176e34e4f07e5e182f1d3939742ce8e4356684",
+    "timestamp": "2026-12-04T14:33:19.273Z",
+    "workload": {
+      "totalFiles": 2,
+      "reviewedFiles": 2,
+      "addedLines": 87,
+      "removedLines": 0,
+      "totalChangedLines": 87,
+      "totalChunks": 2,
+      "totalComments": 4
+    },
+    "performance": {
+      "stages": {
+        "initialization": 0.82,
+        "fetchPRFiles": 504.38,
+        "diffParsing": 0.4,
+        "geminiInitialization": 0.88,
+        "chunking": 0.17,
+        "aiReview": 1986.98,
+        "commentMapping": 0.22,
+        "fetchHeadSha": 397.61,
+        "publishReview": 1720.78
+      },
+      "totalTimeMs": 4613.15
+    }
+  }
