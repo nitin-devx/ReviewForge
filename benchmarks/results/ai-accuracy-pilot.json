@@ -1,0 +1,91 @@
+{
+  "timestamp": "2026-12-04T15:35:18.509Z",
+  "seededDefects": 5,
+  "groundTruth": [
+    {
+      "id": "B01",
+      "line": 3,
+      "category": "Security",
+      "issue": "SQL injection through string concatenation"
+    },
+    {
+      "id": "B02",
+      "line": 8,
+      "category": "Runtime error",
+      "issue": "Accessing name on an undefined user"
+    },
+    {
+      "id": "B03",
+      "line": 14,
+      "category": "Logical error",
+      "issue": "splice(-1, 1) deletes the wrong user"
+    },
+    {
+      "id": "B04",
+      "line": 19,
+      "category": "Off-by-one error",
+      "issue": "Loop accesses an element outside array bounds"
+    },
+    {
+      "id": "B05",
+      "line": 28,
+      "category": "Logical error",
+      "issue": "Division by zero for an empty array"
+    }
+  ],
+  "totalFiles": 2,
+  "totalChunks": 2,
+  "successfulChunks": 2,
+  "failedChunks": 0,
+  "status": "success",
+  "reviews": [
+    {
+      "filename": "src/buggy-service.js",
+      "findings": [
+        {
+          "line": 3,
+          "severity": "critical",
+          "issue": "SQL Injection",
+          "explanation": "String concatenation in SQL queries opens the application to severe SQL injection attacks.",
+          "suggestion": "Use parameterized queries like db.query('SELECT * FROM users WHERE email = $1', [email])."
+        },
+        {
+          "line": 8,
+          "severity": "warning",
+          "issue": "TypeError on missing user",
+          "explanation": "Calling .name on undefined will throw a TypeError if the user is not found.",
+          "suggestion": "Return optional chaining or handle undefined: return users.find(user => user.id === id)?.name || null;"
+        },
+        {
+          "line": 14,
+          "severity": "warning",
+          "issue": "Splice removes wrong element if ID missing",
+          "explanation": "If the user is not found, findIndex returns -1, causing splice to remove the last element.",
+          "suggestion": "Add a guard clause: if (index !== -1) users.splice(index, 1);"
+        },
+        {
+          "line": 19,
+          "severity": "warning",
+          "issue": "Array Index Out of Bounds",
+          "explanation": "The loop condition i <= numbers.length accesses an out-of-bounds index, resulting in NaN addition.",
+          "suggestion": "Change the loop condition to i < numbers.length."
+        },
+        {
+          "line": 28,
+          "severity": "warning",
+          "issue": "Division by Zero",
+          "explanation": "Passing an empty array causes division by zero, returning NaN instead of the documented zero.",
+          "suggestion": "Return 0 early if numbers.length === 0."
+        }
+      ],
+      "durationMs": 6644.06,
+      "error": false
+    },
+    {
+      "filename": "src/clean-service.js",
+      "findings": [],
+      "durationMs": 2892.75,
+      "error": false
+    }
+  ]
+}

@@ -77,20 +77,31 @@ If you find no issues, respond with: { "findings": [] }`;
     })
   );
 
-  const raw = response.text || '{"findings":[]}';
-  // gemini occasionally return percent encoded whitespaces so i  changed  instead of real newline/space char with %0A and %20, so we need to sanitize it before parsing
-  
-  const sanitized = raw.replace(/%0A/g,'\n').replace(/%20/g,' ');
-  try {
-    const parsed = JSON.parse(sanitized);
-    const findings = parsed.findings || [];
+  const raw = response.text;
 
-    core.info(`  → ${findings.length} finding(s) from AI`);
-    return findings;
-  } catch {
-    core.warning(`Failed to parse AI response as 
-    JSON. Raw: ${sanitized.slice(0, 200)}`);
-    
-    return [];
-  }
+if (!raw || !raw.trim()) {
+    throw new Error('Gemini returned an empty response');
+}
+
+const sanitized = raw
+    .replace(/%0A/g, '\n')
+    .replace(/%20/g, ' ');
+
+let parsed;
+
+try {
+    parsed = JSON.parse(sanitized);
+} catch {
+    throw new Error('Invalid JSON response from Gemini');
+}
+
+if (!parsed || !Array.isArray(parsed.findings)) {
+    throw new Error('Invalid findings structure');
+}
+
+const findings = parsed.findings;
+
+core.info(`${findings.length} finding(s) from AI`);
+
+return findings;
 }

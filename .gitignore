@@ -1,3 +1,4 @@
 //node_modules
 .env
 run-local.ps1
+.env.local

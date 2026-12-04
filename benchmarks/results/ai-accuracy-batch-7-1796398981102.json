@@ -1,0 +1,96 @@
+{
+  "batch": 7,
+  "variant": 4,
+  "timestamp": "2026-12-04T15:43:01.100Z",
+  "seededDefects": 5,
+  "groundTruth": [
+    {
+      "id": "B01-V4",
+      "filename": "src/case-7-a.js",
+      "category": "Security",
+      "issue": "SQL injection",
+      "startLine": 1,
+      "endLine": 4
+    },
+    {
+      "id": "B02-V4",
+      "filename": "src/case-7-a.js",
+      "category": "Security",
+      "issue": "Unsafe evaluation of untrusted input",
+      "startLine": 6,
+      "endLine": 9
+    },
+    {
+      "id": "B03-V4",
+      "filename": "src/case-7-a.js",
+      "category": "Runtime",
+      "issue": "Undefined object access",
+      "startLine": 11,
+      "endLine": 14
+    },
+    {
+      "id": "B04-V4",
+      "filename": "src/case-7-a.js",
+      "category": "Runtime",
+      "issue": "Unhandled malformed JSON",
+      "startLine": 16,
+      "endLine": 19
+    },
+    {
+      "id": "B05-V4",
+      "filename": "src/case-7-a.js",
+      "category": "Logic",
+      "issue": "Incorrect deletion when ID is missing",
+      "startLine": 21,
+      "endLine": 25
+    }
+  ],
+  "cleanControl": "src/case-7-b.js",
+  "totalChunks": 2,
+  "successfulChunks": 2,
+  "failedChunks": 0,
+  "status": "success",
+  "reviews": [
+    {
+      "filename": "src/case-7-a.js",
+      "findings": [
+        {
+          "line": 3,
+          "severity": "critical",
+          "issue": "SQL Injection",
+          "explanation": "Direct string concatenation of user input into the SQL query enables SQL injection attacks.",
+          "suggestion": "Use parameterized queries like db.query('SELECT * FROM users WHERE email = $1', [email])."
+        },
+        {
+          "line": 8,
+          "severity": "critical",
+          "issue": "Code Injection via eval",
+          "explanation": "Using eval to parse untrusted input allows execution of arbitrary malicious code.",
+          "suggestion": "Replace eval with JSON.parse(text) to safely parse the input."
+        },
+        {
+          "line": 13,
+          "severity": "warning",
+          "issue": "TypeError Risk",
+          "explanation": "Calling .name on the result of find() will throw a TypeError if the user is not found.",
+          "suggestion": "Use optional chaining: return users.find(user => user.id === id)?.name;"
+        },
+        {
+          "line": 24,
+          "severity": "warning",
+          "issue": "Unintended Array Mutation",
+          "explanation": "Splice will remove the last element of the array when index is -1.",
+          "suggestion": "Add a check: if (index !== -1) { users.splice(index, 1); }"
+        }
+      ],
+      "durationMs": 8814.53,
+      "error": false
+    },
+    {
+      "filename": "src/case-7-b.js",
+      "findings": [],
+      "durationMs": 1288.66,
+      "error": false
+    }
+  ]
+}

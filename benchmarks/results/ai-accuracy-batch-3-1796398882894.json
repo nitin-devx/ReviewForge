@@ -1,0 +1,96 @@
+{
+  "batch": 3,
+  "variant": 2,
+  "timestamp": "2026-12-04T15:41:22.893Z",
+  "seededDefects": 5,
+  "groundTruth": [
+    {
+      "id": "B01-V2",
+      "filename": "src/case-3-a.js",
+      "category": "Security",
+      "issue": "SQL injection",
+      "startLine": 1,
+      "endLine": 4
+    },
+    {
+      "id": "B02-V2",
+      "filename": "src/case-3-a.js",
+      "category": "Security",
+      "issue": "Unsafe evaluation of untrusted input",
+      "startLine": 6,
+      "endLine": 9
+    },
+    {
+      "id": "B03-V2",
+      "filename": "src/case-3-a.js",
+      "category": "Runtime",
+      "issue": "Undefined object access",
+      "startLine": 11,
+      "endLine": 14
+    },
+    {
+      "id": "B04-V2",
+      "filename": "src/case-3-a.js",
+      "category": "Runtime",
+      "issue": "Unhandled malformed JSON",
+      "startLine": 16,
+      "endLine": 19
+    },
+    {
+      "id": "B05-V2",
+      "filename": "src/case-3-a.js",
+      "category": "Logic",
+      "issue": "Incorrect deletion when ID is missing",
+      "startLine": 21,
+      "endLine": 25
+    }
+  ],
+  "cleanControl": "src/case-3-b.js",
+  "totalChunks": 2,
+  "successfulChunks": 2,
+  "failedChunks": 0,
+  "status": "success",
+  "reviews": [
+    {
+      "filename": "src/case-3-a.js",
+      "findings": [
+        {
+          "line": 3,
+          "severity": "critical",
+          "issue": "SQL Injection",
+          "explanation": "Direct string concatenation of email allows SQL injection attacks.",
+          "suggestion": "Use parameterized queries like db.query('SELECT * FROM users WHERE email = $1', [email])."
+        },
+        {
+          "line": 8,
+          "severity": "critical",
+          "issue": "Remote Code Execution",
+          "explanation": "Using eval to parse untrusted text executes arbitrary code.",
+          "suggestion": "Use JSON.parse(text) instead of eval."
+        },
+        {
+          "line": 13,
+          "severity": "warning",
+          "issue": "TypeError Risk",
+          "explanation": "Accessing .name on undefined throws an error when the user is not found.",
+          "suggestion": "Use optional chaining: users.find(user => user.id === id)?.name."
+        },
+        {
+          "line": 24,
+          "severity": "warning",
+          "issue": "Incorrect Array Deletion",
+          "explanation": "If the user is not found, findIndex returns -1, causing splice to remove the last element.",
+          "suggestion": "Check if index !== -1 before calling users.splice(index, 1)."
+        }
+      ],
+      "durationMs": 4185.42,
+      "error": false
+    },
+    {
+      "filename": "src/case-3-b.js",
+      "findings": [],
+      "durationMs": 9057.6,
+      "error": false
+    }
+  ]
+}

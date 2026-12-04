@@ -1,0 +1,74 @@
+[
+  {
+    "workload": "Small",
+    "changedLines": 100,
+    "files": 1,
+    "inputEstimatedTokens": 899,
+    "chunks": 1,
+    "maxEstimatedChunkTokens": 899,
+    "budgetViolations": 0,
+    "estimateMismatches": 0,
+    "coveragePercent": 100,
+    "compliancePercent": 100
+  },
+  {
+    "workload": "Medium",
+    "changedLines": 500,
+    "files": 1,
+    "inputEstimatedTokens": 4799,
+    "chunks": 1,
+    "maxEstimatedChunkTokens": 3006,
+    "budgetViolations": 1,
+    "estimateMismatches": 1,
+    "coveragePercent": 62.51,
+    "compliancePercent": 0
+  },
+  {
+    "workload": "Large",
+    "changedLines": 1000,
+    "files": 1,
+    "inputEstimatedTokens": 9675,
+    "chunks": 1,
+    "maxEstimatedChunkTokens": 3006,
+    "budgetViolations": 1,
+    "estimateMismatches": 1,
+    "coveragePercent": 31.01,
+    "compliancePercent": 0
+  },
+  {
+    "workload": "Very large",
+    "changedLines": 5000,
+    "files": 1,
+    "inputEstimatedTokens": 51675,
+    "chunks": 1,
+    "maxEstimatedChunkTokens": 3006,
+    "budgetViolations": 1,
+    "estimateMismatches": 1,
+    "coveragePercent": 5.81,
+    "compliancePercent": 0
+  },
+  {
+    "workload": "Stress test",
+    "changedLines": 10000,
+    "files": 1,
+    "inputEstimatedTokens": 104175,
+    "chunks": 1,
+    "maxEstimatedChunkTokens": 3006,
+    "budgetViolations": 1,
+    "estimateMismatches": 1,
+    "coveragePercent": 2.88,
+    "compliancePercent": 0
+  },
+  {
+    "workload": "Multiple small files",
+    "changedLines": 1000,
+    "files": 10,
+    "inputEstimatedTokens": 8990,
+    "chunks": 10,
+    "maxEstimatedChunkTokens": 899,
+    "budgetViolations": 0,
+    "estimateMismatches": 0,
+    "coveragePercent": 100,
+    "compliancePercent": 100
+  }
+]

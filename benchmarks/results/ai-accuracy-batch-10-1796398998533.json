@@ -1,0 +1,75 @@
+{
+  "batch": 10,
+  "variant": 5,
+  "timestamp": "2026-12-04T15:43:18.532Z",
+  "seededDefects": 5,
+  "groundTruth": [
+    {
+      "id": "B06-V5",
+      "filename": "src/case-10-b.js",
+      "category": "Logic",
+      "issue": "Division by zero",
+      "startLine": 1,
+      "endLine": 5
+    },
+    {
+      "id": "B07-V5",
+      "filename": "src/case-10-b.js",
+      "category": "Boundary",
+      "issue": "Off-by-one loop error",
+      "startLine": 7,
+      "endLine": 14
+    },
+    {
+      "id": "B08-V5",
+      "filename": "src/case-10-b.js",
+      "category": "Data",
+      "issue": "Lexicographic instead of numeric sorting",
+      "startLine": 16,
+      "endLine": 19
+    },
+    {
+      "id": "B09-V5",
+      "filename": "src/case-10-b.js",
+      "category": "Async",
+      "issue": "Async operations are not awaited",
+      "startLine": 21,
+      "endLine": 26
+    },
+    {
+      "id": "B10-V5",
+      "filename": "src/case-10-b.js",
+      "category": "Resource",
+      "issue": "File handle is not closed",
+      "startLine": 28,
+      "endLine": 32
+    }
+  ],
+  "cleanControl": "src/case-10-a.js",
+  "totalChunks": 2,
+  "successfulChunks": 1,
+  "failedChunks": 1,
+  "status": "partial",
+  "reviews": [
+    {
+      "filename": "src/case-10-a.js",
+      "findings": [
+        {
+          "line": 19,
+          "severity": "warning",
+          "issue": "Mutates input array",
+          "explanation": "Array.prototype.sort modifies the original array in place, which can cause unexpected side effects.",
+          "suggestion": "Return a sorted copy using spread syntax: return [...numbers].sort((a, b) => a - b);"
+        }
+      ],
+      "durationMs": 3390.12,
+      "error": false
+    },
+    {
+      "filename": "src/case-10-b.js",
+      "findings": [],
+      "durationMs": 7840.73,
+      "error": true
+    }
+  ]
+}
