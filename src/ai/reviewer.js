@@ -3,7 +3,7 @@ import { performance } from 'node:perf_hooks';
 import { reviewChunk } from './gemini-service.js';
 
 const CONCURRENCY = Number(
-    process.env.REVIEW_CONCURRENCY ?? 1
+    process.env.REVIEW_CONCURRENCY ?? 2
 );
 
 const THROTTLE_MS = Number(
