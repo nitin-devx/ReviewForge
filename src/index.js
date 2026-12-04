@@ -143,6 +143,13 @@ async function run() {
 
         tracker.end('aiReview');
 
+        const failedChunks = reviews.filter(
+            review => review.error
+        ).length;
+
+        const successfulChunks =
+            reviews.length - failedChunks;
+
 
         // STAGE 7: Comment mapping and summary
 
@@ -201,7 +208,9 @@ async function run() {
         );
 
         const benchmarkResults = {
-            status: 'success',
+            status: failedChunks === 0
+                ? 'success'
+                : 'partial',
             repository: `${owner}/${repo}`,
             prNumber,
             commitSha: realHeadSha,
@@ -209,6 +218,8 @@ async function run() {
 
             workload: {
                 totalFiles: files.length,
+                successfulChunks,
+                failedChunks,
                 reviewedFiles: parsedDiff.length,
                 addedLines: totalAddedLines,
                 removedLines: totalRemovedLines,
